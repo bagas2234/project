@@ -353,24 +353,7 @@
                             <i class="fas fa-utensils"></i> Rekomendasi Kuliner
                         </h5>
                         <div id="culinaryList">
-                            <div class="culinary-card card mb-2" onclick="showCulinaryDetail('Gudeg Yu Djum', 'Makanan khas Jogja dengan cita rasa manis', 'Rp 15.000 - Rp 30.000')">
-                                <div class="card-body">
-                                    <h6 class="mb-1">🍛 Gudeg Yu Djum</h6>
-                                    <small class="text-muted">Makanan khas Jogja</small>
-                                </div>
-                            </div>
-                            <div class="culinary-card card mb-2" onclick="showCulinaryDetail('Sate Klathak Pak Pong', 'Sate kambing tanpa bumbu kacang', 'Rp 25.000 - Rp 50.000')">
-                                <div class="card-body">
-                                    <h6 class="mb-1">🍢 Sate Klathak Pak Pong</h6>
-                                    <small class="text-muted">Sate kambing khas</small>
-                                </div>
-                            </div>
-                            <div class="culinary-card card mb-2" onclick="showCulinaryDetail('Bakpia Pathok', 'Oleh-oleh khas Jogja', 'Rp 40.000 - Rp 80.000/box')">
-                                <div class="card-body">
-                                    <h6 class="mb-1">🥮 Bakpia Pathok</h6>
-                                    <small class="text-muted">Oleh-oleh favorit</small>
-                                </div>
-                            </div>
+                            <p class="text-muted text-center small">Simpan destinasi untuk melihat rekomendasi kuliner di sekitarnya</p>
                         </div>
                     </div>
                 </div>
@@ -448,6 +431,70 @@
             ]
         };
 
+        // Database kuliner berdasarkan lokasi
+        const culinaryByLocation = {
+            'Yogyakarta': [
+                { name: 'Gudeg Yu Djum', description: 'Gudeg khas Jogja dengan cita rasa manis legendaris', price: 'Rp 15.000 - Rp 30.000', icon: '🍛' },
+                { name: 'Sate Klathak Pak Pong', description: 'Sate kambing tanpa bumbu kacang yang unik', price: 'Rp 25.000 - Rp 50.000', icon: '🍢' },
+                { name: 'Bakpia Pathok', description: 'Oleh-oleh khas Jogja yang wajib dibawa pulang', price: 'Rp 40.000 - Rp 80.000/box', icon: '🥮' },
+                { name: 'Angkringan Lik Man', description: 'Nasi kucing dan wedang ronde khas malam Jogja', price: 'Rp 5.000 - Rp 15.000', icon: '🍚' }
+            ],
+            'Bali': [
+                { name: 'Babi Guling Pak Dobiel', description: 'Babi guling terenak di Bali dengan bumbu rempah', price: 'Rp 35.000 - Rp 50.000', icon: '🍖' },
+                { name: 'Bebek Bengil (Dirty Duck)', description: 'Bebek goreng crispy dengan sambal khas Bali', price: 'Rp 75.000 - Rp 150.000', icon: '🦆' },
+                { name: 'Lawar Kuwir', description: 'Makanan tradisional Bali dari sayuran dan daging cincang', price: 'Rp 20.000 - Rp 35.000', icon: '🥗' },
+                { name: 'Pie Susu Enaaak', description: 'Oleh-oleh pie susu yang lumer di mulut', price: 'Rp 50.000 - Rp 100.000/box', icon: '🥧' }
+            ],
+            'Jakarta': [
+                { name: 'Kerak Telor Senen', description: 'Makanan tradisional Betawi yang gurih', price: 'Rp 25.000 - Rp 40.000', icon: '🍳' },
+                { name: 'Soto Betawi H. Ma\'ruf', description: 'Soto Betawi dengan kuah santan yang kental', price: 'Rp 30.000 - Rp 50.000', icon: '🍲' },
+                { name: 'Ayam Goreng Fatmawati', description: 'Ayam goreng dengan bumbu meresap sempurna', price: 'Rp 25.000 - Rp 45.000', icon: '🍗' },
+                { name: 'Kue Cubit PS Minggu', description: 'Kue cubit dengan berbagai topping menarik', price: 'Rp 5.000 - Rp 15.000', icon: '🧁' }
+            ],
+            'Jawa Timur': [
+                { name: 'Rawon Setan Mbak Endang', description: 'Rawon hitam pekat dengan daging empuk', price: 'Rp 25.000 - Rp 45.000', icon: '🍜' },
+                { name: 'Rujak Cingur Ahmad Jais', description: 'Rujak khas Surabaya dengan cingur sapi', price: 'Rp 15.000 - Rp 30.000', icon: '🥗' },
+                { name: 'Tahu Tek Pak Jayen', description: 'Tahu goreng dengan bumbu petis yang khas', price: 'Rp 12.000 - Rp 20.000', icon: '🥟' },
+                { name: 'Lontong Balap Garuda', description: 'Lontong dengan kuah tauge dan bumbu kacang', price: 'Rp 15.000 - Rp 25.000', icon: '🍚' }
+            ],
+            'Surabaya': [
+                { name: 'Rawon Setan Mbak Endang', description: 'Rawon hitam pekat dengan daging empuk', price: 'Rp 25.000 - Rp 45.000', icon: '🍜' },
+                { name: 'Rujak Cingur Ahmad Jais', description: 'Rujak khas Surabaya dengan cingur sapi', price: 'Rp 15.000 - Rp 30.000', icon: '🥗' },
+                { name: 'Sate Kelopo Ondomohen', description: 'Sate ayam dengan bumbu kelapa yang unik', price: 'Rp 20.000 - Rp 35.000', icon: '🍢' },
+                { name: 'Tahu Tek Pak Jayen', description: 'Tahu goreng dengan bumbu petis yang khas', price: 'Rp 12.000 - Rp 20.000', icon: '🥟' }
+            ],
+            'Banten': [
+                { name: 'Sate Bandeng Segar Asri', description: 'Sate bandeng khas Banten dengan isian duri lunak', price: 'Rp 35.000 - Rp 60.000', icon: '🐟' },
+                { name: 'Empal Gentong H. Apud', description: 'Gulai jeroan dengan kuah santan kental', price: 'Rp 30.000 - Rp 50.000', icon: '🍲' },
+                { name: 'Rabeg Banten', description: 'Gulai kambing khas Banten saat lebaran', price: 'Rp 40.000 - Rp 70.000', icon: '🍛' },
+                { name: 'Pasung Anyer', description: 'Kepiting khas Anyer dengan bumbu rempah', price: 'Rp 80.000 - Rp 150.000', icon: '🦀' }
+            ],
+            'Bogor': [
+                { name: 'Asinan Gedung Dalam', description: 'Asinan buah dan sayur dengan kuah asam manis', price: 'Rp 15.000 - Rp 30.000', icon: '🥗' },
+                { name: 'Soto Mie Bogor Pak Yusuf', description: 'Soto mie dengan risoles dan daging sapi', price: 'Rp 25.000 - Rp 40.000', icon: '🍜' },
+                { name: 'Macaroni Panggang (Mp) Bogor', description: 'Macaroni panggang dengan keju melimpah', price: 'Rp 30.000 - Rp 50.000', icon: '🧀' },
+                { name: 'Roti Unyil Venus', description: 'Roti mini dengan berbagai varian rasa', price: 'Rp 20.000 - Rp 40.000/box', icon: '🍞' }
+            ],
+            'Magelang': [
+                { name: 'Getuk Trio', description: 'Getuk singkong dengan berbagai topping', price: 'Rp 10.000 - Rp 25.000', icon: '🍡' },
+                { name: 'Sate Kere Yu Rebi', description: 'Sate gapit tempe khas Magelang yang murah meriah', price: 'Rp 5.000 - Rp 15.000', icon: '🍢' },
+                { name: 'Kupat Tahu Magelang', description: 'Kupat dengan tahu dan bumbu kacang kental', price: 'Rp 12.000 - Rp 20.000', icon: '🥟' },
+                { name: 'Wingko Babat', description: 'Kue tradisional dari kelapa muda', price: 'Rp 25.000 - Rp 50.000/box', icon: '🥮' }
+            ],
+            'Probolinggo': [
+                { name: 'Rujak Soto Probolinggo', description: 'Perpaduan unik rujak dan soto dalam satu mangkok', price: 'Rp 15.000 - Rp 25.000', icon: '🍜' },
+                { name: 'Nasi Tempong Bu Wook', description: 'Nasi dengan sambal super pedas khas Banyuwangi', price: 'Rp 20.000 - Rp 35.000', icon: '🍚' },
+                { name: 'Krengsengan Bromo', description: 'Daging sapi dengan bumbu pedas manis', price: 'Rp 35.000 - Rp 60.000', icon: '🍖' },
+                { name: 'Tape Bondowoso', description: 'Tape singkong manis khas Jawa Timur', price: 'Rp 10.000 - Rp 20.000', icon: '🍠' }
+            ],
+            'Lumajang': [
+                { name: 'Nasi Tempong Bu Wook', description: 'Nasi dengan sambal super pedas khas Banyuwangi', price: 'Rp 20.000 - Rp 35.000', icon: '🍚' },
+                { name: 'Soto Ayam Lumajang', description: 'Soto ayam dengan kuah bening segar', price: 'Rp 15.000 - Rp 25.000', icon: '🍲' },
+                { name: 'Pecel Kawi', description: 'Pecel sayuran dengan bumbu kacang pedas', price: 'Rp 10.000 - Rp 20.000', icon: '🥗' },
+                { name: 'Kopi Klotok', description: 'Kopi tradisional dengan gula aren', price: 'Rp 8.000 - Rp 15.000', icon: '☕' }
+            ]
+        };
+
         document.addEventListener('DOMContentLoaded', function() {
             culinaryModal = new bootstrap.Modal(document.getElementById('culinaryModal'));
             
@@ -458,6 +505,7 @@
 
             renderTrips();
             updateReminder();
+            updateCulinaryRecommendations();
             
             // Set minimum date to today
             const today = new Date().toISOString().split('T')[0];
@@ -586,6 +634,7 @@
             trips.push(trip);
             renderTrips();
             updateReminder();
+            updateCulinaryRecommendations();
 
             // Tutup modal
             const modal = bootstrap.Modal.getInstance(document.getElementById('recommendationModal'));
@@ -603,6 +652,7 @@
                 trips = trips.filter(trip => trip.id !== id);
                 renderTrips();
                 updateReminder();
+                updateCulinaryRecommendations();
             }
         }
 
@@ -700,6 +750,60 @@
             document.getElementById('culinaryDescription').textContent = description;
             document.getElementById('culinaryPrice').textContent = `Harga: ${price}`;
             culinaryModal.show();
+        }
+
+        function updateCulinaryRecommendations() {
+            const culinaryList = document.getElementById('culinaryList');
+            
+            if (trips.length === 0) {
+                culinaryList.innerHTML = '<p class="text-muted text-center small">Simpan destinasi untuk melihat rekomendasi kuliner di sekitarnya</p>';
+                return;
+            }
+
+            // Ambil lokasi dari perjalanan terdekat yang belum lewat
+            const today = new Date();
+            const futureTrips = trips.filter(trip => new Date(trip.tripDate) >= today);
+            
+            if (futureTrips.length === 0) {
+                // Ambil lokasi dari perjalanan terakhir
+                const lastTrip = trips[trips.length - 1];
+                displayCulinary(lastTrip.location);
+                return;
+            }
+
+            // Ambil perjalanan terdekat
+            const nearest = futureTrips.reduce((prev, curr) => {
+                return new Date(prev.tripDate) < new Date(curr.tripDate) ? prev : curr;
+            });
+
+            displayCulinary(nearest.location);
+        }
+
+        function displayCulinary(location) {
+            const culinaryList = document.getElementById('culinaryList');
+            const culinaries = culinaryByLocation[location] || [];
+
+            if (culinaries.length === 0) {
+                culinaryList.innerHTML = `
+                    <p class="text-muted text-center small">Rekomendasi kuliner untuk ${location} sedang dalam proses pengembangan</p>
+                `;
+                return;
+            }
+
+            culinaryList.innerHTML = `
+                <div class="alert alert-info p-2 mb-3">
+                    <small><i class="fas fa-map-marker-alt"></i> Kuliner di sekitar <strong>${location}</strong></small>
+                </div>
+                ${culinaries.map(culinary => `
+                    <div class="culinary-card card mb-2" onclick="showCulinaryDetail('${culinary.name}', '${culinary.description}', '${culinary.price}')">
+                        <div class="card-body p-2">
+                            <h6 class="mb-1">${culinary.icon} ${culinary.name}</h6>
+                            <small class="text-muted">${culinary.description}</small>
+                            <div class="text-primary fw-bold small mt-1">${culinary.price}</div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
         }
     </script>
 </body>
