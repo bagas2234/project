@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday View - Perencanaan Liburan Anda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00b4d8;
+            --secondary-color: #90e0ef;
+            --accent-color: #0077b6;
+            --bg-light: #f8f9fa;
+            --text-dark: #212529;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #0077b6;
+            --secondary-color: #023e8a;
+            --accent-color: #00b4d8;
+            --bg-light: #1a1a1a;
+            --text-dark: #f8f9fa;
+        }
+
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--secondary-color) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(26, 26, 26, 0.95) !important;
+        }
+
+        .hero-section {
+            padding: 80px 0 40px;
+            text-align: center;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        [data-theme="dark"] .card {
+            background: rgba(40, 40, 40, 0.9);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            border-radius: 25px;
+            padding: 10px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,180,216,0.4);
+        }
+
+        .btn-danger {
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            transform: scale(1.05);
+        }
+
+        .form-control, .form-select {
+            border-radius: 15px;
+            border: 2px solid var(--secondary-color);
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(0,180,216,0.25);
+        }
+
+        .trip-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.4s ease;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .trip-item {
+            background: rgba(50, 50, 50, 0.9);
+        }
+
+        .trip-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .culinary-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .culinary-card:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .badge {
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        [data-theme="dark"] .icon-box {
+            background: var(--accent-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-umbrella-beach text-primary"></i> Holiday View
+            </a>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <h1><i class="fas fa-plane-departure"></i> Holiday View</h1>
+            <p class="lead">Rencanakan liburan sempurna Anda dengan mudah!</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row">
+            <!-- Form Input -->
+            <div class="col-lg-8 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4">
+                            <div class="icon-box">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            Hitung Biaya Perjalanan
+                        </h3>
+                        
+                        <form id="tripForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Destinasi Wisata</label>
+                                <input type="text" class="form-control" id="destination" placeholder="Contoh: Pantai Parangtritis" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Jenis Perjalanan</label>
+                                    <select class="form-select" id="tripType" onchange="toggleTripOptions()">
+                                        <option value="private">Kendaraan Pribadi</option>
+                                        <option value="bus">Bus Pariwisata</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Jumlah Orang</label>
+                                    <input type="number" class="form-control" id="people" value="1" min="1" required>
+                                </div>
+                            </div>
+
+                            <!-- Private Vehicle Options -->
+                            <div id="privateOptions">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label fw-bold">Biaya Tol (Rp)</label>
+                                        <input type="number" class="form-control" id="toll" value="0" min="0">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label fw-bold">Jarak (km)</label>
+                                        <input type="number" class="form-control" id="distance" value="0" min="0">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label fw-bold">Konsumsi (km/liter)</label>
+                                        <input type="number" class="form-control" id="consumption" value="12" min="1">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Harga BBM per Liter (Rp)</label>
+                                    <input type="number" class="form-control" id="fuelPrice" value="15000" min="0">
+                                </div>
+                            </div>
+
+                            <!-- Bus Options -->
+                            <div id="busOptions" style="display:none;">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Biaya Sewa Bus (Rp)</label>
+                                    <input type="number" class="form-control" id="busPrice" value="2000000" min="0">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Tiket Masuk per Orang (Rp)</label>
+                                <input type="number" class="form-control" id="ticketPrice" value="50000" min="0">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-plus-circle"></i> Tambah Perjalanan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Trip List -->
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">
+                            <i class="fas fa-list"></i> Daftar Perjalanan
+                        </h4>
+                        <div id="tripList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary & Info -->
+            <div class="col-lg-4">
+                <!-- Total Cost -->
+                <div class="total-section mb-4">
+                    <h4 class="mb-3"><i class="fas fa-wallet"></i> Total Estimasi Biaya</h4>
+                    <h2 class="display-4 fw-bold" id="totalCost">Rp 0</h2>
+                </div>
+
+                <!-- Culinary Recommendations -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="fas fa-utensils"></i> Rekomendasi Kuliner
+                        </h5>
+                        <div id="culinaryList">
+                            <div class="culinary-card card mb-2" onclick="showCulinaryDetail('Gudeg Yu Djum', 'Makanan khas Jogja dengan cita rasa manis', 'Rp 15.000 - Rp 30.000')">
+                                <div class="card-body">
+                                    <h6 class="mb-1">🍛 Gudeg Yu Djum</h6>
+                                    <small class="text-muted">Makanan khas Jogja</small>
+                                </div>
+                            </div>
+                            <div class="culinary-card card mb-2" onclick="showCulinaryDetail('Sate Klathak Pak Pong', 'Sate kambing tanpa bumbu kacang', 'Rp 25.000 - Rp 50.000')">
+                                <div class="card-body">
+                                    <h6 class="mb-1">🍢 Sate Klathak Pak Pong</h6>
+                                    <small class="text-muted">Sate kambing khas</small>
+                                </div>
+                            </div>
+                            <div class="culinary-card card mb-2" onclick="showCulinaryDetail('Bakpia Pathok', 'Oleh-oleh khas Jogja', 'Rp 40.000 - Rp 80.000/box')">
+                                <div class="card-body">
+                                    <h6 class="mb-1">🥮 Bakpia Pathok</h6>
+                                    <small class="text-muted">Oleh-oleh favorit</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="fas fa-map-marked-alt"></i> Peta Lokasi
+                        </h5>
+                        <div class="map-container">
+                            <div class="text-center">
+                                <i class="fas fa-map fa-3x mb-3"></i>
+                                <p>Klik destinasi untuk melihat di peta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Culinary Details -->
+    <div class="modal fade" id="culinaryModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="culinaryTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="culinaryDescription"></p>
+                    <p class="fw-bold" id="culinaryPrice"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let trips = [];
+        let culinaryModal;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            culinaryModal = new bootstrap.Modal(document.getElementById('culinaryModal'));
+            
+            document.getElementById('tripForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addTrip();
+            });
+
+            renderTrips();
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.querySelector('#themeToggle i');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+
+        function toggleTripOptions() {
+            const tripType = document.getElementById('tripType').value;
+            const privateOptions = document.getElementById('privateOptions');
+            const busOptions = document.getElementById('busOptions');
+
+            if (tripType === 'private') {
+                privateOptions.style.display = 'block';
+                busOptions.style.display = 'none';
+            } else {
+                privateOptions.style.display = 'none';
+                busOptions.style.display = 'block';
+            }
+        }
+
+        function addTrip() {
+            const destination = document.getElementById('destination').value;
+            const tripType = document.getElementById('tripType').value;
+            const people = parseInt(document.getElementById('people').value);
+            const ticketPrice = parseInt(document.getElementById('ticketPrice').value);
+
+            let transportCost = 0;
+
+            if (tripType === 'private') {
+                const toll = parseInt(document.getElementById('toll').value);
+                const distance = parseInt(document.getElementById('distance').value);
+                const consumption = parseInt(document.getElementById('consumption').value);
+                const fuelPrice = parseInt(document.getElementById('fuelPrice').value);
+                
+                const fuelCost = (distance / consumption) * fuelPrice;
+                transportCost = toll + fuelCost;
+            } else {
+                transportCost = parseInt(document.getElementById('busPrice').value);
+            }
+
+            const totalTicket = ticketPrice * people;
+            const totalCost = transportCost + totalTicket;
+
+            const trip = {
+                id: Date.now(),
+                destination,
+                tripType,
+                people,
+                transportCost,
+                totalTicket,
+                totalCost
+            };
+
+            trips.push(trip);
+            renderTrips();
+            document.getElementById('tripForm').reset();
+            document.getElementById('consumption').value = 12;
+            document.getElementById('fuelPrice').value = 15000;
+            document.getElementById('busPrice').value = 2000000;
+        }
+
+        function deleteTrip(id) {
+            trips = trips.filter(trip => trip.id !== id);
+            renderTrips();
+        }
+
+        function renderTrips() {
+            const tripList = document.getElementById('tripList');
+            
+            if (trips.length === 0) {
+                tripList.innerHTML = '<p class="text-muted text-center">Belum ada perjalanan. Tambahkan perjalanan pertama Anda!</p>';
+            } else {
+                tripList.innerHTML = trips.map(trip => `
+                    <div class="trip-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h5 class="mb-2">
+                                    <i class="fas fa-map-marker-alt text-primary"></i> ${trip.destination}
+                                </h5>
+                                <p class="mb-1">
+                                    <span class="badge bg-info">
+                                        ${trip.tripType === 'private' ? 'Kendaraan Pribadi' : 'Bus Pariwisata'}
+                                    </span>
+                                    <span class="badge bg-secondary">${trip.people} Orang</span>
+                                </p>
+                                <div class="small text-muted">
+                                    <div>Transportasi: <strong>Rp ${trip.transportCost.toLocaleString('id-ID')}</strong></div>
+                                    <div>Tiket Masuk: <strong>Rp ${trip.totalTicket.toLocaleString('id-ID')}</strong></div>
+                                    <div class="mt-2 text-primary fw-bold">Total: Rp ${trip.totalCost.toLocaleString('id-ID')}</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-danger btn-sm" onclick="deleteTrip(${trip.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateTotalCost();
+        }
+
+        function updateTotalCost() {
+            const total = trips.reduce((sum, trip) => sum + trip.totalCost, 0);
+            document.getElementById('totalCost').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function showCulinaryDetail(name, description, price) {
+            document.getElementById('culinaryTitle').textContent = name;
+            document.getElementById('culinaryDescription').textContent = description;
+            document.getElementById('culinaryPrice').textContent = `Harga: ${price}`;
+            culinaryModal.show();
+        }
+    </script>
+</body>
+</html>
