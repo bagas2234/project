@@ -3,192 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Holiday View - Perencanaan Liburan Anda</title>
+    <title>Hiling Yuks - Travel Planner</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary-color: #00b4d8;
-            --secondary-color: #90e0ef;
-            --accent-color: #0077b6;
-            --bg-light: #f8f9fa;
-            --text-dark: #212529;
-            --shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        [data-theme="dark"] {
-            --primary-color: #0077b6;
-            --secondary-color: #023e8a;
-            --accent-color: #00b4d8;
-            --bg-light: #1a1a1a;
-            --text-dark: #f8f9fa;
-        }
-
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
         * {
-            transition: background-color 0.3s ease, color 0.3s ease;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--secondary-color) 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .logo-container {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .navbar-brand:hover .logo-container {
+            animation: spin 0.5s ease;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
         }
 
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             backdrop-filter: blur(10px);
-            box-shadow: var(--shadow);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
 
-        [data-theme="dark"] .navbar {
-            background: rgba(26, 26, 26, 0.95) !important;
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #667eea !important;
         }
 
-        .hero-section {
-            padding: 80px 0 40px;
-            text-align: center;
-            animation: fadeInDown 0.8s ease;
-        }
-
-        .hero-section h1 {
-            font-size: 3rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        .container-main {
+            margin-top: 100px;
+            margin-bottom: 50px;
         }
 
         .card {
             border: none;
             border-radius: 20px;
-            box-shadow: var(--shadow);
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            margin-bottom: 20px;
-            animation: fadeInUp 0.6s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.6s ease;
         }
 
-        [data-theme="dark"] .card {
-            background: rgba(40, 40, 40, 0.9);
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-            border: none;
-            border-radius: 25px;
-            padding: 10px 30px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0,180,216,0.4);
-        }
-
-        .btn-danger {
-            border-radius: 25px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-danger:hover {
-            transform: scale(1.05);
-        }
-
-        .form-control, .form-select {
-            border-radius: 15px;
-            border: 2px solid var(--secondary-color);
-            padding: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(0,180,216,0.25);
-        }
-
-        .trip-item {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: var(--shadow);
-            animation: slideIn 0.4s ease;
-            transition: all 0.3s ease;
-        }
-
-        [data-theme="dark"] .trip-item {
-            background: rgba(50, 50, 50, 0.9);
-        }
-
-        .trip-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-        }
-
-        .culinary-card {
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .culinary-card:hover {
-            transform: scale(1.05);
-        }
-
-        .theme-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: var(--primary-color);
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .theme-toggle:hover {
-            transform: rotate(180deg);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-        }
-
-        .map-container {
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            height: 400px;
-            background: #e0e0e0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #666;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
+        @keyframes slideUp {
             from {
                 opacity: 0;
                 transform: translateY(30px);
@@ -199,29 +122,115 @@
             }
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
         }
 
-        .badge {
-            border-radius: 20px;
-            padding: 5px 15px;
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
         }
 
-        .total-section {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            transform: scale(1.05);
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .travel-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .travel-item:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transform: translateX(5px);
+        }
+
+        .recommendation-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .recommendation-card:hover {
+            transform: scale(1.05);
+        }
+
+        .recommendation-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        #map {
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .total-cost {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 30px;
-            border-radius: 20px;
+            padding: 20px;
+            border-radius: 15px;
             text-align: center;
-            box-shadow: var(--shadow);
+            font-size: 1.5rem;
+            font-weight: 600;
             animation: pulse 2s infinite;
         }
 
@@ -230,163 +239,192 @@
             50% { transform: scale(1.02); }
         }
 
-        .icon-box {
-            width: 60px;
-            height: 60px;
-            background: var(--secondary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            color: var(--primary-color);
-            font-size: 24px;
-        }
-
-        [data-theme="dark"] .icon-box {
-            background: var(--accent-color);
-            color: white;
+        .fade-in {
+            animation: fadeIn 0.5s ease;
         }
     </style>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
-        <i class="fas fa-moon"></i>
-    </button>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
 
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">
-                <i class="fas fa-umbrella-beach text-primary"></i> Holiday View
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="logo-container me-2">
+                    <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Mountain shape -->
+                        <path d="M10,80 L30,40 L50,60 L70,30 L90,80 Z" fill="url(#logoGradient)"/>
+                        <!-- Sun -->
+                        <circle cx="75" cy="25" r="12" fill="#FFD700"/>
+                        <!-- Plane -->
+                        <g transform="translate(35, 20)">
+                            <path d="M0,5 L15,0 L15,3 L5,5 L15,7 L15,10 L0,5 Z" fill="white"/>
+                            <circle cx="3" cy="5" r="1.5" fill="#667eea"/>
+                        </g>
+                    </svg>
+                </div>
+                <span style="font-weight: 700; font-size: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hiling Yuks</span>
             </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#trips">Perjalanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#recommendations">Rekomendasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#calculator">Kalkulator</a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <div class="hero-section">
-        <div class="container">
-            <h1><i class="fas fa-plane-departure"></i> Holiday View</h1>
-            <p class="lead">Rencanakan liburan sempurna Anda dengan mudah!</p>
-        </div>
-    </div>
-
-    <div class="container mb-5">
-        <div class="row">
-            <!-- Form Input -->
-            <div class="col-lg-8 mb-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h3 class="card-title mb-4">
-                            <div class="icon-box">
-                                <i class="fas fa-map-marked-alt"></i>
+    <div class="container container-main">
+        <!-- Form Tambah Perjalanan -->
+        <div class="row mb-4">
+            <div class="col-lg-8 mx-auto">
+                <div class="card p-4">
+                    <h3 class="section-title"><i class="fas fa-plus-circle me-2"></i>Tambah Perjalanan Baru</h3>
+                    <form id="tripForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tujuan Wisata</label>
+                                <input type="text" class="form-control" id="destination" required>
                             </div>
-                            Cari Rekomendasi Destinasi
-                        </h3>
-                        
-                        <form id="tripForm">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Cari Destinasi</label>
-                                <input type="text" class="form-control" id="destination" placeholder="Contoh: Pantai, Gunung, Museum..." required>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tanggal Keberangkatan</label>
+                                <input type="date" class="form-control" id="date" required>
                             </div>
-
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold">Tanggal Perjalanan</label>
-                                    <input type="date" class="form-control" id="tripDate" required>
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold">Jumlah Orang</label>
-                                    <input type="number" class="form-control" id="people" value="1" min="1" required>
-                                </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Biaya Transportasi (Rp)</label>
+                                <input type="number" class="form-control" id="transport" required>
                             </div>
-
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Budget per Orang (Rp)</label>
-                                <select class="form-select" id="budget">
-                                    <option value="100000">Di bawah 100.000</option>
-                                    <option value="300000" selected>100.000 - 300.000</option>
-                                    <option value="500000">300.000 - 500.000</option>
-                                    <option value="1000000">Di atas 500.000</option>
-                                </select>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Biaya Akomodasi (Rp)</label>
+                                <input type="number" class="form-control" id="accommodation" required>
                             </div>
-
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Jenis Transportasi</label>
-                                <select class="form-select" id="tripType">
-                                    <option value="private">Kendaraan Pribadi</option>
-                                    <option value="bus">Bus Pariwisata</option>
-                                    <option value="travel">Travel/Rental Mobil</option>
-                                </select>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Biaya Tol (Rp)</label>
+                                <input type="number" class="form-control" id="toll" required>
                             </div>
-
-                            <button type="submit" class="btn btn-primary w-100">
-                                <i class="fas fa-search"></i> Cari Rekomendasi
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Trip List -->
-                <div class="card">
-                    <div class="card-body">
-                        <h4 class="card-title mb-4">
-                            <i class="fas fa-bookmark"></i> Perjalanan Tersimpan
-                        </h4>
-                        <div id="tripList"></div>
-                    </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tiket Masuk Wisata (Rp)</label>
+                                <input type="number" class="form-control" id="ticket" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-save me-2"></i>Simpan Perjalanan
+                        </button>
+                    </form>
                 </div>
             </div>
+        </div>
 
-            <!-- Summary & Info -->
-            <div class="col-lg-4">
-                <!-- Total Cost -->
-                <div class="total-section mb-4">
-                    <h4 class="mb-3"><i class="fas fa-calendar-check"></i> Reminder Perjalanan</h4>
-                    <h2 class="display-6 fw-bold" id="upcomingTrip">Belum ada jadwal</h2>
-                    <p class="mb-0" id="daysRemaining"></p>
-                </div>
-
-                <!-- Culinary Recommendations -->
-                <div class="card mb-4">
-                    <div class="card-body">
-                        <h5 class="card-title mb-3">
-                            <i class="fas fa-utensils"></i> Rekomendasi Kuliner
-                        </h5>
-                        <div id="culinaryList">
-                            <p class="text-muted text-center small">Simpan destinasi untuk melihat rekomendasi kuliner di sekitarnya</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Map -->
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title mb-3">
-                            <i class="fas fa-map-marked-alt"></i> Peta Lokasi
-                        </h5>
-                        <div class="map-container">
-                            <div class="text-center">
-                                <i class="fas fa-map fa-3x mb-3"></i>
-                                <p>Klik destinasi untuk melihat di peta</p>
-                            </div>
-                        </div>
+        <!-- Daftar Perjalanan -->
+        <div class="row mb-4" id="trips">
+            <div class="col-lg-8 mx-auto">
+                <div class="card p-4">
+                    <h3 class="section-title"><i class="fas fa-list me-2"></i>Daftar Perjalanan</h3>
+                    <div id="tripsList"></div>
+                    <div class="total-cost mt-4" id="totalCost">
+                        Total Biaya: Rp 0
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Modal for Culinary Details -->
-    <div class="modal fade" id="culinaryModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="culinaryTitle"></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <!-- Rekomendasi Tempat Wisata -->
+        <div class="row mb-4" id="recommendations">
+            <div class="col-lg-10 mx-auto">
+                <div class="card p-4">
+                    <h3 class="section-title"><i class="fas fa-star me-2"></i>Tempat Wisata Hits</h3>
+                    <div class="row" id="recommendationsList">
+                        <div class="col-md-4 mb-3">
+                            <div class="card recommendation-card">
+                                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali Beach">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-map-marker-alt text-danger me-2"></i>Bali</h5>
+                                    <p class="card-text">Pulau dewata dengan pantai indah dan budaya yang kaya. Destinasi favorit wisatawan dunia!</p>
+                                    <span class="badge bg-primary">🔥 Trending</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card recommendation-card">
+                                <img src="https://images.unsplash.com/photo-1559628376-f3fe5f782a2e?w=800&q=80" alt="Raja Ampat">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-map-marker-alt text-danger me-2"></i>Raja Ampat</h5>
+                                    <p class="card-text">Surga bawah laut dengan keanekaragaman hayati terbaik di dunia. Perfect untuk diving!</p>
+                                    <span class="badge bg-success">⭐ Top Rated</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card recommendation-card">
+                                <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80" alt="Yogyakarta">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-map-marker-alt text-danger me-2"></i>Yogyakarta</h5>
+                                    <p class="card-text">Kota budaya dengan Candi Borobudur yang megah dan kuliner legendaris khas Jogja.</p>
+                                    <span class="badge bg-warning text-dark">🏛️ Budaya</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card recommendation-card">
+                                <img src="https://images.unsplash.com/photo-1566228015668-4c45dbc4e2f5?w=800&q=80" alt="Labuan Bajo">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-map-marker-alt text-danger me-2"></i>Labuan Bajo</h5>
+                                    <p class="card-text">Gerbang menuju Pulau Komodo dengan pemandangan sunset yang memukau di Pink Beach.</p>
+                                    <span class="badge bg-info">🦎 Komodo</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card recommendation-card">
+                                <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?w=800&q=80" alt="Bromo">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-map-marker-alt text-danger me-2"></i>Gunung Bromo</h5>
+                                    <p class="card-text">Gunung berapi aktif dengan sunrise terbaik. Pengalaman mistis di lautan pasir yang luas.</p>
+                                    <span class="badge bg-danger">🌋 Adventure</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card recommendation-card">
+                                <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80" alt="Lombok">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-map-marker-alt text-danger me-2"></i>Lombok</h5>
+                                    <p class="card-text">Pantai yang lebih tenang dari Bali dengan Gunung Rinjani yang menantang para pendaki.</p>
+                                    <span class="badge bg-primary">🏖️ Beach</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="modal-body">
-                    <p id="culinaryDescription"></p>
-                    <p class="fw-bold" id="culinaryPrice"></p>
+            </div>
+        </div>
+
+        <!-- Google Maps -->
+        <div class="row mb-4" id="calculator">
+            <div class="col-lg-10 mx-auto">
+                <div class="card p-4">
+                    <h3 class="section-title"><i class="fas fa-map-marked-alt me-2"></i>Peta Lokasi Wisata</h3>
+                    <div id="map"></div>
                 </div>
             </div>
         </div>
@@ -395,416 +433,119 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         let trips = [];
-        let culinaryModal;
 
-        // Database rekomendasi destinasi
-        const destinations = {
-            'pantai': [
-                { name: 'Pantai Parangtritis', location: 'Yogyakarta', ticketPrice: 15000, transportCost: 150000, description: 'Pantai indah dengan sunset menawan' },
-                { name: 'Pantai Kuta', location: 'Bali', ticketPrice: 0, transportCost: 500000, description: 'Pantai terkenal dengan ombak untuk surfing' },
-                { name: 'Pantai Tanjung Lesung', location: 'Banten', ticketPrice: 25000, transportCost: 200000, description: 'Pantai dengan pasir putih yang eksotis' }
-            ],
-            'gunung': [
-                { name: 'Gunung Bromo', location: 'Jawa Timur', ticketPrice: 220000, transportCost: 600000, description: 'Gunung berapi aktif dengan sunrise spektakuler' },
-                { name: 'Gunung Merapi', location: 'Yogyakarta', ticketPrice: 50000, transportCost: 150000, description: 'Wisata jeep lava tour yang menantang' },
-                { name: 'Gunung Semeru', location: 'Jawa Timur', ticketPrice: 40000, transportCost: 650000, description: 'Puncak tertinggi di Pulau Jawa' }
-            ],
-            'museum': [
-                { name: 'Museum Nasional', location: 'Jakarta', ticketPrice: 10000, transportCost: 100000, description: 'Museum terbesar di Indonesia' },
-                { name: 'Museum Benteng Vredeburg', location: 'Yogyakarta', ticketPrice: 5000, transportCost: 80000, description: 'Museum sejarah perjuangan kemerdekaan' },
-                { name: 'House of Sampoerna', location: 'Surabaya', ticketPrice: 0, transportCost: 400000, description: 'Museum tentang sejarah rokok kretek' }
-            ],
-            'candi': [
-                { name: 'Candi Borobudur', location: 'Magelang', ticketPrice: 50000, transportCost: 120000, description: 'Candi Buddha terbesar di dunia' },
-                { name: 'Candi Prambanan', location: 'Yogyakarta', ticketPrice: 50000, transportCost: 100000, description: 'Kompleks candi Hindu yang megah' },
-                { name: 'Candi Sewu', location: 'Yogyakarta', ticketPrice: 25000, transportCost: 110000, description: 'Kompleks candi dengan 249 candi perwara' }
-            ],
-            'taman': [
-                { name: 'Taman Mini Indonesia Indah', location: 'Jakarta', ticketPrice: 15000, transportCost: 80000, description: 'Miniatur kebudayaan Indonesia' },
-                { name: 'Taman Safari Indonesia', location: 'Bogor', ticketPrice: 180000, transportCost: 150000, description: 'Kebun binatang dengan konsep safari' },
-                { name: 'Taman Sari', location: 'Yogyakarta', ticketPrice: 15000, transportCost: 50000, description: 'Bekas taman istana Sultan' }
-            ],
-            'air terjun': [
-                { name: 'Air Terjun Madakaripura', location: 'Probolinggo', ticketPrice: 15000, transportCost: 550000, description: 'Air terjun tertinggi di Jawa' },
-                { name: 'Air Terjun Tumpak Sewu', location: 'Lumajang', ticketPrice: 10000, transportCost: 600000, description: 'Air terjun dengan pemandangan memukau' },
-                { name: 'Air Terjun Sri Gethuk', location: 'Yogyakarta', ticketPrice: 10000, transportCost: 100000, description: 'Air terjun dengan spot foto instagramable' }
-            ]
-        };
-
-        // Database kuliner berdasarkan lokasi
-        const culinaryByLocation = {
-            'Yogyakarta': [
-                { name: 'Gudeg Yu Djum', description: 'Gudeg khas Jogja dengan cita rasa manis legendaris', price: 'Rp 15.000 - Rp 30.000', icon: '🍛' },
-                { name: 'Sate Klathak Pak Pong', description: 'Sate kambing tanpa bumbu kacang yang unik', price: 'Rp 25.000 - Rp 50.000', icon: '🍢' },
-                { name: 'Bakpia Pathok', description: 'Oleh-oleh khas Jogja yang wajib dibawa pulang', price: 'Rp 40.000 - Rp 80.000/box', icon: '🥮' },
-                { name: 'Angkringan Lik Man', description: 'Nasi kucing dan wedang ronde khas malam Jogja', price: 'Rp 5.000 - Rp 15.000', icon: '🍚' }
-            ],
-            'Bali': [
-                { name: 'Babi Guling Pak Dobiel', description: 'Babi guling terenak di Bali dengan bumbu rempah', price: 'Rp 35.000 - Rp 50.000', icon: '🍖' },
-                { name: 'Bebek Bengil (Dirty Duck)', description: 'Bebek goreng crispy dengan sambal khas Bali', price: 'Rp 75.000 - Rp 150.000', icon: '🦆' },
-                { name: 'Lawar Kuwir', description: 'Makanan tradisional Bali dari sayuran dan daging cincang', price: 'Rp 20.000 - Rp 35.000', icon: '🥗' },
-                { name: 'Pie Susu Enaaak', description: 'Oleh-oleh pie susu yang lumer di mulut', price: 'Rp 50.000 - Rp 100.000/box', icon: '🥧' }
-            ],
-            'Jakarta': [
-                { name: 'Kerak Telor Senen', description: 'Makanan tradisional Betawi yang gurih', price: 'Rp 25.000 - Rp 40.000', icon: '🍳' },
-                { name: 'Soto Betawi H. Ma\'ruf', description: 'Soto Betawi dengan kuah santan yang kental', price: 'Rp 30.000 - Rp 50.000', icon: '🍲' },
-                { name: 'Ayam Goreng Fatmawati', description: 'Ayam goreng dengan bumbu meresap sempurna', price: 'Rp 25.000 - Rp 45.000', icon: '🍗' },
-                { name: 'Kue Cubit PS Minggu', description: 'Kue cubit dengan berbagai topping menarik', price: 'Rp 5.000 - Rp 15.000', icon: '🧁' }
-            ],
-            'Jawa Timur': [
-                { name: 'Rawon Setan Mbak Endang', description: 'Rawon hitam pekat dengan daging empuk', price: 'Rp 25.000 - Rp 45.000', icon: '🍜' },
-                { name: 'Rujak Cingur Ahmad Jais', description: 'Rujak khas Surabaya dengan cingur sapi', price: 'Rp 15.000 - Rp 30.000', icon: '🥗' },
-                { name: 'Tahu Tek Pak Jayen', description: 'Tahu goreng dengan bumbu petis yang khas', price: 'Rp 12.000 - Rp 20.000', icon: '🥟' },
-                { name: 'Lontong Balap Garuda', description: 'Lontong dengan kuah tauge dan bumbu kacang', price: 'Rp 15.000 - Rp 25.000', icon: '🍚' }
-            ],
-            'Surabaya': [
-                { name: 'Rawon Setan Mbak Endang', description: 'Rawon hitam pekat dengan daging empuk', price: 'Rp 25.000 - Rp 45.000', icon: '🍜' },
-                { name: 'Rujak Cingur Ahmad Jais', description: 'Rujak khas Surabaya dengan cingur sapi', price: 'Rp 15.000 - Rp 30.000', icon: '🥗' },
-                { name: 'Sate Kelopo Ondomohen', description: 'Sate ayam dengan bumbu kelapa yang unik', price: 'Rp 20.000 - Rp 35.000', icon: '🍢' },
-                { name: 'Tahu Tek Pak Jayen', description: 'Tahu goreng dengan bumbu petis yang khas', price: 'Rp 12.000 - Rp 20.000', icon: '🥟' }
-            ],
-            'Banten': [
-                { name: 'Sate Bandeng Segar Asri', description: 'Sate bandeng khas Banten dengan isian duri lunak', price: 'Rp 35.000 - Rp 60.000', icon: '🐟' },
-                { name: 'Empal Gentong H. Apud', description: 'Gulai jeroan dengan kuah santan kental', price: 'Rp 30.000 - Rp 50.000', icon: '🍲' },
-                { name: 'Rabeg Banten', description: 'Gulai kambing khas Banten saat lebaran', price: 'Rp 40.000 - Rp 70.000', icon: '🍛' },
-                { name: 'Pasung Anyer', description: 'Kepiting khas Anyer dengan bumbu rempah', price: 'Rp 80.000 - Rp 150.000', icon: '🦀' }
-            ],
-            'Bogor': [
-                { name: 'Asinan Gedung Dalam', description: 'Asinan buah dan sayur dengan kuah asam manis', price: 'Rp 15.000 - Rp 30.000', icon: '🥗' },
-                { name: 'Soto Mie Bogor Pak Yusuf', description: 'Soto mie dengan risoles dan daging sapi', price: 'Rp 25.000 - Rp 40.000', icon: '🍜' },
-                { name: 'Macaroni Panggang (Mp) Bogor', description: 'Macaroni panggang dengan keju melimpah', price: 'Rp 30.000 - Rp 50.000', icon: '🧀' },
-                { name: 'Roti Unyil Venus', description: 'Roti mini dengan berbagai varian rasa', price: 'Rp 20.000 - Rp 40.000/box', icon: '🍞' }
-            ],
-            'Magelang': [
-                { name: 'Getuk Trio', description: 'Getuk singkong dengan berbagai topping', price: 'Rp 10.000 - Rp 25.000', icon: '🍡' },
-                { name: 'Sate Kere Yu Rebi', description: 'Sate gapit tempe khas Magelang yang murah meriah', price: 'Rp 5.000 - Rp 15.000', icon: '🍢' },
-                { name: 'Kupat Tahu Magelang', description: 'Kupat dengan tahu dan bumbu kacang kental', price: 'Rp 12.000 - Rp 20.000', icon: '🥟' },
-                { name: 'Wingko Babat', description: 'Kue tradisional dari kelapa muda', price: 'Rp 25.000 - Rp 50.000/box', icon: '🥮' }
-            ],
-            'Probolinggo': [
-                { name: 'Rujak Soto Probolinggo', description: 'Perpaduan unik rujak dan soto dalam satu mangkok', price: 'Rp 15.000 - Rp 25.000', icon: '🍜' },
-                { name: 'Nasi Tempong Bu Wook', description: 'Nasi dengan sambal super pedas khas Banyuwangi', price: 'Rp 20.000 - Rp 35.000', icon: '🍚' },
-                { name: 'Krengsengan Bromo', description: 'Daging sapi dengan bumbu pedas manis', price: 'Rp 35.000 - Rp 60.000', icon: '🍖' },
-                { name: 'Tape Bondowoso', description: 'Tape singkong manis khas Jawa Timur', price: 'Rp 10.000 - Rp 20.000', icon: '🍠' }
-            ],
-            'Lumajang': [
-                { name: 'Nasi Tempong Bu Wook', description: 'Nasi dengan sambal super pedas khas Banyuwangi', price: 'Rp 20.000 - Rp 35.000', icon: '🍚' },
-                { name: 'Soto Ayam Lumajang', description: 'Soto ayam dengan kuah bening segar', price: 'Rp 15.000 - Rp 25.000', icon: '🍲' },
-                { name: 'Pecel Kawi', description: 'Pecel sayuran dengan bumbu kacang pedas', price: 'Rp 10.000 - Rp 20.000', icon: '🥗' },
-                { name: 'Kopi Klotok', description: 'Kopi tradisional dengan gula aren', price: 'Rp 8.000 - Rp 15.000', icon: '☕' }
-            ]
-        };
-
-        document.addEventListener('DOMContentLoaded', function() {
-            culinaryModal = new bootstrap.Modal(document.getElementById('culinaryModal'));
-            
-            document.getElementById('tripForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                searchDestination();
+        // Inisialisasi Google Maps
+        function initMap() {
+            const map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: -2.5489, lng: 118.0149 },
+                zoom: 5
             });
 
-            renderTrips();
-            updateReminder();
-            updateCulinaryRecommendations();
-            
-            // Set minimum date to today
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('tripDate').setAttribute('min', today);
-        });
+            // Marker untuk rekomendasi tempat
+            const locations = [
+                { lat: -8.4095, lng: 115.1889, title: 'Bali' },
+                { lat: -0.8305, lng: 130.8878, title: 'Raja Ampat' },
+                { lat: -7.7956, lng: 110.3695, title: 'Yogyakarta' }
+            ];
 
-        function toggleTheme() {
-            const body = document.body;
-            const themeIcon = document.querySelector('#themeToggle i');
-            
-            if (body.getAttribute('data-theme') === 'dark') {
-                body.removeAttribute('data-theme');
-                themeIcon.className = 'fas fa-moon';
-            } else {
-                body.setAttribute('data-theme', 'dark');
-                themeIcon.className = 'fas fa-sun';
-            }
-        }
-
-        function searchDestination() {
-            const searchQuery = document.getElementById('destination').value.toLowerCase();
-            const tripDate = document.getElementById('tripDate').value;
-            const people = parseInt(document.getElementById('people').value);
-            const budget = parseInt(document.getElementById('budget').value);
-            const tripType = document.getElementById('tripType').value;
-
-            // Cari kategori yang cocok
-            let foundDestinations = [];
-            for (let category in destinations) {
-                if (searchQuery.includes(category) || category.includes(searchQuery.split(' ')[0])) {
-                    foundDestinations = destinations[category];
-                    break;
-                }
-            }
-
-            // Jika tidak ada kategori yang cocok, ambil random
-            if (foundDestinations.length === 0) {
-                const categories = Object.keys(destinations);
-                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
-                foundDestinations = destinations[randomCategory];
-            }
-
-            // Filter berdasarkan budget
-            const filteredDestinations = foundDestinations.filter(dest => {
-                const totalCost = dest.ticketPrice + dest.transportCost;
-                return (totalCost * people) <= (budget * people * 3);
+            locations.forEach(loc => {
+                new google.maps.Marker({
+                    position: { lat: loc.lat, lng: loc.lng },
+                    map: map,
+                    title: loc.title
+                });
             });
-
-            // Ambil 3 rekomendasi
-            const recommendations = filteredDestinations.length > 0 
-                ? filteredDestinations.slice(0, 3)
-                : foundDestinations.slice(0, 3);
-
-            // Tampilkan modal rekomendasi
-            showRecommendations(recommendations, tripDate, people, tripType);
         }
 
-        function showRecommendations(recommendations, tripDate, people, tripType) {
-            const modalContent = `
-                <div class="modal fade" id="recommendationModal" tabindex="-1">
-                    <div class="modal-dialog modal-lg">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title"><i class="fas fa-star"></i> Rekomendasi Destinasi untuk Anda</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                ${recommendations.map(dest => `
-                                    <div class="card mb-3">
-                                        <div class="card-body">
-                                            <h5 class="card-title text-primary">${dest.name}</h5>
-                                            <p class="text-muted mb-2"><i class="fas fa-map-marker-alt"></i> ${dest.location}</p>
-                                            <p class="mb-2">${dest.description}</p>
-                                            <div class="row mb-3">
-                                                <div class="col-6">
-                                                    <small class="text-muted">Tiket Masuk</small>
-                                                    <div class="fw-bold">Rp ${dest.ticketPrice.toLocaleString('id-ID')}</div>
-                                                </div>
-                                                <div class="col-6">
-                                                    <small class="text-muted">Estimasi Transport</small>
-                                                    <div class="fw-bold">Rp ${dest.transportCost.toLocaleString('id-ID')}</div>
-                                                </div>
-                                            </div>
-                                            <div class="alert alert-info mb-2">
-                                                <strong>Total untuk ${people} orang:</strong> 
-                                                Rp ${((dest.ticketPrice * people) + dest.transportCost).toLocaleString('id-ID')}
-                                            </div>
-                                            <button class="btn btn-primary btn-sm w-100" onclick="saveTrip('${dest.name}', '${dest.location}', ${dest.ticketPrice}, ${dest.transportCost}, '${tripDate}', ${people}, '${tripType}')">
-                                                <i class="fas fa-save"></i> Simpan Perjalanan Ini
-                                            </button>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            // Hapus modal lama jika ada
-            const oldModal = document.getElementById('recommendationModal');
-            if (oldModal) oldModal.remove();
-
-            // Tambahkan modal baru
-            document.body.insertAdjacentHTML('beforeend', modalContent);
-            const modal = new bootstrap.Modal(document.getElementById('recommendationModal'));
-            modal.show();
-        }
-
-        function saveTrip(name, location, ticketPrice, transportCost, tripDate, people, tripType) {
-            const totalTicket = ticketPrice * people;
-            const totalCost = transportCost + totalTicket;
+        // Form submission
+        document.getElementById('tripForm').addEventListener('submit', function(e) {
+            e.preventDefault();
 
             const trip = {
                 id: Date.now(),
-                destination: name,
-                location: location,
-                tripDate: tripDate,
-                tripType: tripType,
-                people: people,
-                transportCost: transportCost,
-                totalTicket: totalTicket,
-                totalCost: totalCost
+                destination: document.getElementById('destination').value,
+                date: document.getElementById('date').value,
+                transport: parseInt(document.getElementById('transport').value),
+                accommodation: parseInt(document.getElementById('accommodation').value),
+                toll: parseInt(document.getElementById('toll').value),
+                ticket: parseInt(document.getElementById('ticket').value)
             };
 
             trips.push(trip);
             renderTrips();
-            updateReminder();
-            updateCulinaryRecommendations();
+            this.reset();
+        });
 
-            // Tutup modal
-            const modal = bootstrap.Modal.getInstance(document.getElementById('recommendationModal'));
-            modal.hide();
-
-            // Reset form
-            document.getElementById('tripForm').reset();
-            
-            // Show success message
-            alert('✅ Perjalanan berhasil disimpan! Cek reminder untuk tanggal perjalanan Anda.');
-        }
-
-        function deleteTrip(id) {
-            if (confirm('Yakin ingin menghapus perjalanan ini?')) {
-                trips = trips.filter(trip => trip.id !== id);
-                renderTrips();
-                updateReminder();
-                updateCulinaryRecommendations();
-            }
-        }
-
+        // Render trips
         function renderTrips() {
-            const tripList = document.getElementById('tripList');
-            
+            const tripsList = document.getElementById('tripsList');
+            const totalCost = document.getElementById('totalCost');
+
             if (trips.length === 0) {
-                tripList.innerHTML = '<p class="text-muted text-center">Belum ada perjalanan tersimpan. Cari rekomendasi destinasi Anda!</p>';
-            } else {
-                // Sort by date
-                const sortedTrips = [...trips].sort((a, b) => new Date(a.tripDate) - new Date(b.tripDate));
-                
-                tripList.innerHTML = sortedTrips.map(trip => {
-                    const tripDate = new Date(trip.tripDate);
-                    const today = new Date();
-                    const daysUntil = Math.ceil((tripDate - today) / (1000 * 60 * 60 * 24));
-                    const isPast = daysUntil < 0;
-                    
-                    return `
-                    <div class="trip-item ${isPast ? 'opacity-50' : ''}">
+                tripsList.innerHTML = '<p class="text-muted text-center">Belum ada perjalanan. Tambahkan perjalanan pertama Anda!</p>';
+                totalCost.innerHTML = 'Total Biaya: Rp 0';
+                return;
+            }
+
+            let total = 0;
+            tripsList.innerHTML = trips.map(trip => {
+                const tripTotal = trip.transport + trip.accommodation + trip.toll + trip.ticket;
+                total += tripTotal;
+
+                return `
+                    <div class="travel-item">
                         <div class="d-flex justify-content-between align-items-start">
                             <div class="flex-grow-1">
-                                <h5 class="mb-2">
-                                    <i class="fas fa-map-marker-alt text-primary"></i> ${trip.destination}
-                                </h5>
-                                <p class="text-muted mb-2">
-                                    <i class="fas fa-location-arrow"></i> ${trip.location}
-                                </p>
-                                <p class="mb-2">
-                                    <span class="badge bg-success">
-                                        <i class="fas fa-calendar"></i> ${formatDate(trip.tripDate)}
-                                    </span>
-                                    ${!isPast ? `<span class="badge bg-warning text-dark">${daysUntil} hari lagi</span>` : '<span class="badge bg-secondary">Sudah lewat</span>'}
-                                </p>
-                                <p class="mb-1">
-                                    <span class="badge bg-info">
-                                        ${trip.tripType === 'private' ? 'Kendaraan Pribadi' : trip.tripType === 'bus' ? 'Bus Pariwisata' : 'Travel/Rental'}
-                                    </span>
-                                    <span class="badge bg-secondary">${trip.people} Orang</span>
-                                </p>
-                                <div class="small text-muted">
-                                    <div>Transportasi: <strong>Rp ${trip.transportCost.toLocaleString('id-ID')}</strong></div>
-                                    <div>Tiket Masuk: <strong>Rp ${trip.totalTicket.toLocaleString('id-ID')}</strong></div>
-                                    <div class="mt-2 text-primary fw-bold">Total: Rp ${trip.totalCost.toLocaleString('id-ID')}</div>
+                                <h5 class="mb-2"><i class="fas fa-map-marker-alt me-2 text-primary"></i>${trip.destination}</h5>
+                                <p class="mb-1"><i class="far fa-calendar me-2"></i>${new Date(trip.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                                <div class="row mt-3">
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="text-muted">Transportasi</small>
+                                        <p class="mb-0 fw-bold">Rp ${trip.transport.toLocaleString('id-ID')}</p>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="text-muted">Akomodasi</small>
+                                        <p class="mb-0 fw-bold">Rp ${trip.accommodation.toLocaleString('id-ID')}</p>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="text-muted">Tol</small>
+                                        <p class="mb-0 fw-bold">Rp ${trip.toll.toLocaleString('id-ID')}</p>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-2">
+                                        <small class="text-muted">Tiket</small>
+                                        <p class="mb-0 fw-bold">Rp ${trip.ticket.toLocaleString('id-ID')}</p>
+                                    </div>
+                                </div>
+                                <div class="mt-2 p-2 bg-light rounded">
+                                    <strong>Total Biaya: Rp ${tripTotal.toLocaleString('id-ID')}</strong>
                                 </div>
                             </div>
-                            <button class="btn btn-danger btn-sm" onclick="deleteTrip(${trip.id})">
+                            <button class="btn btn-danger btn-sm ms-3" onclick="deleteTrip(${trip.id})">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
                     </div>
-                `}).join('');
-            }
-        }
-
-        function updateReminder() {
-            const upcomingTrip = document.getElementById('upcomingTrip');
-            const daysRemaining = document.getElementById('daysRemaining');
-
-            if (trips.length === 0) {
-                upcomingTrip.textContent = 'Belum ada jadwal';
-                daysRemaining.textContent = '';
-                return;
-            }
-
-            // Cari perjalanan terdekat
-            const today = new Date();
-            const futureTrips = trips.filter(trip => new Date(trip.tripDate) >= today);
-            
-            if (futureTrips.length === 0) {
-                upcomingTrip.textContent = 'Tidak ada perjalanan mendatang';
-                daysRemaining.textContent = '';
-                return;
-            }
-
-            const nearest = futureTrips.reduce((prev, curr) => {
-                return new Date(prev.tripDate) < new Date(curr.tripDate) ? prev : curr;
-            });
-
-            const tripDate = new Date(nearest.tripDate);
-            const days = Math.ceil((tripDate - today) / (1000 * 60 * 60 * 24));
-
-            upcomingTrip.textContent = nearest.destination;
-            daysRemaining.textContent = `${formatDate(nearest.tripDate)} (${days} hari lagi)`;
-        }
-
-        function formatDate(dateString) {
-            const date = new Date(dateString);
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-        }
-
-        function showCulinaryDetail(name, description, price) {
-            document.getElementById('culinaryTitle').textContent = name;
-            document.getElementById('culinaryDescription').textContent = description;
-            document.getElementById('culinaryPrice').textContent = `Harga: ${price}`;
-            culinaryModal.show();
-        }
-
-        function updateCulinaryRecommendations() {
-            const culinaryList = document.getElementById('culinaryList');
-            
-            if (trips.length === 0) {
-                culinaryList.innerHTML = '<p class="text-muted text-center small">Simpan destinasi untuk melihat rekomendasi kuliner di sekitarnya</p>';
-                return;
-            }
-
-            // Ambil lokasi dari perjalanan terdekat yang belum lewat
-            const today = new Date();
-            const futureTrips = trips.filter(trip => new Date(trip.tripDate) >= today);
-            
-            if (futureTrips.length === 0) {
-                // Ambil lokasi dari perjalanan terakhir
-                const lastTrip = trips[trips.length - 1];
-                displayCulinary(lastTrip.location);
-                return;
-            }
-
-            // Ambil perjalanan terdekat
-            const nearest = futureTrips.reduce((prev, curr) => {
-                return new Date(prev.tripDate) < new Date(curr.tripDate) ? prev : curr;
-            });
-
-            displayCulinary(nearest.location);
-        }
-
-        function displayCulinary(location) {
-            const culinaryList = document.getElementById('culinaryList');
-            const culinaries = culinaryByLocation[location] || [];
-
-            if (culinaries.length === 0) {
-                culinaryList.innerHTML = `
-                    <p class="text-muted text-center small">Rekomendasi kuliner untuk ${location} sedang dalam proses pengembangan</p>
                 `;
-                return;
-            }
+            }).join('');
 
-            culinaryList.innerHTML = `
-                <div class="alert alert-info p-2 mb-3">
-                    <small><i class="fas fa-map-marker-alt"></i> Kuliner di sekitar <strong>${location}</strong></small>
-                </div>
-                ${culinaries.map(culinary => `
-                    <div class="culinary-card card mb-2" onclick="showCulinaryDetail('${culinary.name}', '${culinary.description}', '${culinary.price}')">
-                        <div class="card-body p-2">
-                            <h6 class="mb-1">${culinary.icon} ${culinary.name}</h6>
-                            <small class="text-muted">${culinary.description}</small>
-                            <div class="text-primary fw-bold small mt-1">${culinary.price}</div>
-                        </div>
-                    </div>
-                `).join('')}
-            `;
+            totalCost.innerHTML = `Total Semua Perjalanan: Rp ${total.toLocaleString('id-ID')}`;
         }
+
+        // Delete trip
+        function deleteTrip(id) {
+            trips = trips.filter(trip => trip.id !== id);
+            renderTrips();
+        }
+
+        // Load Google Maps
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&callback=initMap`;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+
+        // Initial render
+        renderTrips();
     </script>
 </body>
 </html>
